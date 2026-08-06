@@ -1,5 +1,4 @@
 import re
-import voyageai
 from openai import OpenAI
 import config
 
@@ -12,6 +11,7 @@ class Embedder:
             self.client = OpenAI(api_key=config.openai_api_key)
             self.dim = 1536
         elif model_name == "voyage":
+            import voyageai  # optional dependency; only needed for the voyage embedder
             self.client = voyageai.Client(api_key=config.voyage_api_key)
             self.dim = 1024
         else:

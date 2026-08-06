@@ -34,9 +34,10 @@ repo.csv                            sample.csv
 ## Quick start (~ 5 commands)
 
 This repository is **self-contained**: a bundled `commerce` test
-fixture (with pre-compiled `.class` files) and a one-shot end-to-end
-script let you reproduce the pipeline without supplying any external
-code or dataset.
+fixture and a one-shot end-to-end script let you reproduce the pipeline
+without supplying any external code or dataset. The fixture ships as
+source only; `run_end_to_end_test.sh` compiles it with Maven on first
+run (Tai-e needs the `.class` files).
 
 ```bash
 # 1. Python deps
@@ -62,6 +63,9 @@ the LLM verdict.
 - **Python >= 3.10** (3.12 also works with the pinned dependencies; the
   code is **not** compatible with Python < 3.10)
 - **Java** on `PATH` (for Tai-e)
+- **Maven** on `PATH` (to compile the bundled `commerce` fixture and any
+  Maven project you analyse; `run_end_to_end_test.sh` builds the fixture
+  automatically on first run)
 - **Docker** on `PATH` (for the Qdrant container)
 - One of:
   - `OPENAI_API_KEY` --- drives embeddings, grader, reflector, query
@@ -80,9 +84,10 @@ evaluation, build each project in the dataset so it has compiled
 bytecode, then list them in `prepare_data/repo.csv` with their local
 paths.
 
-The bundled `test_data/commerce/` project is provided pre-compiled so
-the end-to-end script and the offline integration test work
-out-of-the-box.
+The bundled `test_data/commerce/` project is provided as source;
+`run_end_to_end_test.sh` compiles it with Maven on first run so the
+end-to-end script and the offline integration test work out-of-the-box.
+(To build it manually: `cd test_data/commerce && mvn -q -DskipTests compile`.)
 
 ## Tai-e setup
 

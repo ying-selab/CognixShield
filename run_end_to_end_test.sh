@@ -23,7 +23,11 @@ command -v java >/dev/null    || { echo "ERROR: java not found on PATH";   exit 
 command -v docker >/dev/null  || { echo "ERROR: docker not found on PATH"; exit 1; }
 [ -f "${SAVANT_DIR}/Tai-e/tai-e-all.jar" ]                    || { echo "ERROR: Tai-e jar missing; run ./setup_taie.sh";       exit 1; }
 [ -d "${SAVANT_DIR}/Tai-e/java-benchmarks" ]                  || { echo "ERROR: java-benchmarks missing; run ./setup_taie.sh"; exit 1; }
-[ -d "${SAVANT_DIR}/test_data/commerce/target/classes" ]      || { echo "ERROR: bundled test fixture target/classes missing";  exit 1; }
+if [ ! -d "${SAVANT_DIR}/test_data/commerce/target/classes" ]; then
+    echo "  Bundled test fixture not compiled; building it with Maven"
+    command -v mvn >/dev/null || { echo "ERROR: test_data/commerce/target/classes missing and 'mvn' not found on PATH; install Maven or pre-compile the fixture"; exit 1; }
+    ( cd "${SAVANT_DIR}/test_data/commerce" && mvn -q -DskipTests compile ) || { echo "ERROR: failed to compile bundled test fixture"; exit 1; }
+fi
 [ -f "${SAVANT_DIR}/.env" ] || [ -n "${OPENAI_API_KEY:-}" ]   || { echo "ERROR: set OPENAI_API_KEY or copy .env.example to .env"; exit 1; }
 
 # Make `import config` work from any subdirectory.
