@@ -1,0 +1,942 @@
+project,link,commit,API,POV
+AxonFramework,https://github.com/AxonFramework/AxonFramework/blob/58fd4d2d3975581cf42ef8760bda61901bfde339/messaging/src/main/java/org/axonframework/serialization/xml/XStreamSerializer.java#L145,58fd4d2d3975581cf42ef8760bda61901bfde339,XStream.fromXML,"@Test public void testCannotInjectConvertImageIOContainsFilterWithUnconfiguredSecurityFramework() { if (JVM.isVersion(7)) { final String xml = """" + ""<string class='javax.imageio.spi.FilterIterator'>\n"" + "" <iter class='java.util.ArrayList$Itr'>\n"" + "" <cursor>0</cursor>\n"" + "" <lastRet>1</lastRet>\n"" + "" <expectedModCount>1</expectedModCount>\n"" + "" <outer-class>\n"" + "" <com.thoughtworks.acceptance.SecurityVulnerabilityTest_-Exec/>\n"" + "" </outer-class>\n"" + "" </iter>\n"" + "" <filter class='javax.imageio.ImageIO$ContainsFilter'>\n"" + "" <method>\n"" + "" <class>com.thoughtworks.acceptance.SecurityVulnerabilityTest$Exec</class>\n"" + "" <name>exec</name>\n"" + "" <parameter-types/>\n"" + "" </method>\n"" + "" <name>exec</name>\n"" + "" </filter>\n"" + "" <next/>\n"" + ""</string>""; try { xstream.fromXML(xml); fail(""Thrown "" + XStreamException.class.getName() + "" expected""); } catch (final XStreamException e) { assertTrue(e.getMessage().indexOf(""javax.imageio.ImageIO$ContainsFilter"") >= 0); } assertEquals(0, BUFFER.length()); } }"
+CodeDefenders,https://github.com/CodeDefenders/CodeDefenders/blob/bdd9ff9312a0c76d9238a698849c50a85aaaf900/src/main/java/org/codedefenders/model/User.java#L194,bdd9ff9312a0c76d9238a698849c50a85aaaf900,BCryptPasswordEncoder.encode,"@Test(expected = IllegalArgumentException.class)
+        public void encodeNullRawPassword() {
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                encoder.encode(null);
+        }"
+Java-9-Cookbook,https://github.com/PacktPublishing/Java-9-Cookbook/blob/d3109e552bc026cc4733756e294619b9a2d6e299/Chapter11/5_apache_http_demo/src/http.client.demo/com/packt/ApacheHttpClientDemo.java,d3109e552bc026cc4733756e294619b9a2d6e299,"CloseableHttpClient.execute, URIUtils.extractHost","@Test
+public void testExtractHost() throws Exception {
+    Assert.assertEquals(null,
+                URIUtils.extractHost(new URI(""http://blah@goggle.com:80@google.com/"")));
+
+}"
+OpenRefine_Authenticator,https://github.com/FAIRplus/OpenRefine_Authenticator/blob/6ba959d35fddc5f4647a064ab4f03fed507f0889/src/main/java/com/refinepro/importing/ImportingUtilities.java#L153,6ba959d35fddc5f4647a064ab4f03fed507f0889,ImportingUtilities.allocateFile," @Test(expectedExceptions=IllegalArgumentException.class)
+    public void testZipSlip() {
+        // For CVE-2018-19859, issue #1840
+            ImportingUtilities.allocateFile(workspaceDir, ""../../script.sh"");
+    }"
+Openfire,https://github.com/igniterealtime/Openfire/blob/3cd2f68a9312b8488654556a4b1773e349b6c6d0/xmppserver/src/main/java/org/jivesoftware/openfire/forward/Forwarded.java,3cd2f68a9312b8488654556a4b1773e349b6c6d0,"DocumentHelper.createElement, Branch.addElement ","@Test(expectedExceptions = IllegalArgumentException.class) public void createElementGT() { DocumentHelper.createElement(""element>name""); }"
+PLMCodeTemplate,https://github.com/xwjie/PLMCodeTemplate/blob/85b7d7443e9604b969c9f1671919bdc1cb427abd/source/src/common/plm/common/utils/XMLConfig.java#L28,85b7d7443e9604b969c9f1671919bdc1cb427abd,XStream.fromXML,"@Test
+public void testCannotInjectConvertImageIOContainsFilterWithUnconfiguredSecurityFramework() {
+    if (JVM.isVersion(7)) {
+        final String xml = """"
+            + ""<string class='javax.imageio.spi.FilterIterator'>\n""
+            + "" <iter class='java.util.ArrayList$Itr'>\n""
+            + ""   <cursor>0</cursor>\n""
+            + ""   <lastRet>1</lastRet>\n""
+            + ""   <expectedModCount>1</expectedModCount>\n""
+            + ""   <outer-class>\n""
+            + ""     <com.thoughtworks.acceptance.SecurityVulnerabilityTest_-Exec/>\n""
+            + ""   </outer-class>\n""
+            + "" </iter>\n""
+            + "" <filter class='javax.imageio.ImageIO$ContainsFilter'>\n""
+            + ""   <method>\n""
+            + ""     <class>com.thoughtworks.acceptance.SecurityVulnerabilityTest$Exec</class>\n""
+            + ""     <name>exec</name>\n""
+            + ""     <parameter-types/>\n""
+            + ""   </method>\n""
+            + ""   <name>exec</name>\n""
+            + "" </filter>\n""
+            + "" <next/>\n""
+            + ""</string>"";
+
+        try {
+            xstream.fromXML(xml);
+            fail(""Thrown "" + XStreamException.class.getName() + "" expected"");
+        } catch (final XStreamException e) {
+            assertTrue(e.getMessage().indexOf(""javax.imageio.ImageIO$ContainsFilter"") >= 0);
+        }
+        assertEquals(0, BUFFER.length());
+    }
+}"
+SpringBoot-Learning,https://github.com/liaozihong/SpringBoot-Learning/blob/fb41583ad8e478415e60b0fbca466a15d681e7ce/SpringBoot-Oauth2/src/main/java/com/dashuai/learning/oauth2/config/OAuth2ServerConfig.java,fb41583ad8e478415e60b0fbca466a15d681e7ce, BCryptPasswordEncoder.encode,"@Test(expected = IllegalArgumentException.class)
+        public void encodeNullRawPassword() {
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                encoder.encode(null);
+        }"
+aem-caching,https://github.com/marto/aem-caching/blob/8a5d4dd9831d22c77efb1f4aff0933c0b163c911/versioned-assets/src/main/java/io/marto/aem/vassets/impl/AssetVersionTransformer.java#L78,8a5d4dd9831d22c77efb1f4aff0933c0b163c911,"URIBuilder.URIBuider, URIBuilder.setHost,URIBuilder.build, URIBuilder.toString","@Test
+    public void testMalformedPath() throws Exception {
+        final String path = ""@notexample.com/mypath"";
+        final URI uri = new URIBuilder(path).setHost(""example.com"").build();
+        Assert.assertEquals(""example.com"", uri.getHost());
+    }"
+alluxio,https://github.com/Alluxio/alluxio/blob/a16bc958dd283dc9bc7c9fe7f17627ace327eb28/core/common/src/main/java/alluxio/util/network/HttpUtils.java#L70,a16bc958dd283dc9bc7c9fe7f17627ace327eb28,"CloseableHttpClient.execute, URIUtils.extractHost","@Test
+public void testExtractHost() throws Exception {
+    Assert.assertEquals(null,
+                URIUtils.extractHost(new URI(""http://blah@goggle.com:80@google.com/"")));
+
+}"
+anet,https://github.com/NCI-Agency/anet/blob/2657f9092936f4bad81700e5499bb1f590bf7302/src/main/java/mil/dds/anet/utils/Utils.java#L233,2657f9092936f4bad81700e5499bb1f590bf7302,JsonSanitizer.sanitize,"@Test
+public static final void testInvalidOutput() {
+  // Found by Fabian Meumertzheim using CI Fuzz (https://www.code-intelligence.com)
+  String input = ""\u0010{'\u0000\u0000'\""\u0000\""{.\ufffd-0X29295909049550970,\n\n0"";
+  String want = ""{\""\\u0000\\u0000\"":\""\\u0000\"",\""\"":{\""0\"":-47455995597866469744,\n\n\""0\"":null}}"";
+  String got = JsonSanitizer.sanitize(input);
+  assertEquals(want, got);
+}"
+arraybase,https://github.com/milton900807/arraybase/blob/11ac473089877b15aae437f476502b2d65291f75/src/main/java/com/arraybase/lac/SolrServerUtil.java#L54,11ac473089877b15aae437f476502b2d65291f75,SAXParser.parse,"public class XMLTestBase extends TikaTest {
+
+    static byte[] injectXML(byte[] input, byte[] toInject) throws IOException {
+
+        int startXML = -1;
+        int endXML = -1;
+        for (int i = 0; i < input.length; i++) {
+            if (input[i] == '<' && i + 1 < input.length && input[i + 1] == '?') {
+                startXML = i;
+            }
+            if (input[i] == '?' && i + 1 < input.length && input[i + 1] == '>') {
+                endXML = i + 1;
+                break;
+            }
+        }
+        ByteArrayOutputStream bos = new ByteArrayOutputStream();
+        if (startXML > -1 && endXML > -1) {
+            bos.write(input, startXML, endXML - startXML + 1);
+        }
+        bos.write(toInject);
+        bos.write(input, endXML + 1, (input.length - endXML - 1));
+        return bos.toByteArray();
+    }
+
+    static void parse(String testFileName, InputStream is, Parser parser, ParseContext context)
+            throws Exception {
+        parser.parse(is, new DefaultHandler(), new Metadata(), context);
+    }
+
+    static class VulnerableSAXParser extends AbstractParser {
+
+        @Override
+        public Set<MediaType> getSupportedTypes(ParseContext context) {
+            return Collections.singleton(MediaType.APPLICATION_XML);
+        }
+
+        @Override
+        public void parse(InputStream stream, ContentHandler handler, Metadata metadata,
+                          ParseContext context) throws IOException, SAXException, TikaException {
+
+            TaggedContentHandler tagged = new TaggedContentHandler(handler);
+            try {
+                SAXParserFactory saxParserFactory = SAXParserFactory
+                        .newInstance(""org.apache.xerces.jaxp.SAXParserFactoryImpl"",
+                                this.getClass().getClassLoader());
+                SAXParser parser = saxParserFactory.newSAXParser();
+                parser.parse(stream, new TextContentHandler(handler, true));
+            } catch (ParserConfigurationException e) {
+                throw new TikaException(""parser config ex"", e);
+            }
+
+        }
+    }
+}
+
+private static final byte[] ENTITY_EXPANSION_BOMB = new String(
+            ""<!DOCTYPE kaboom [ "" +
+                    ""<!ENTITY a \""1234567890\"" > "" +
+                    ""<!ENTITY b \""&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;\"" >"" +
+                    ""<!ENTITY c \""&b;&b;&b;&b;&b;&b;&b;&b;&b;&b;\"" > "" +
+                    ""<!ENTITY d \""&c;&c;&c;&c;&c;&c;&c;&c;&c;&c;\"" > "" +
+                    ""<!ENTITY e \""&d;&d;&d;&d;&d;&d;&d;&d;&d;&d;\"" > "" +
+                    ""<!ENTITY f \""&e;&e;&e;&e;&e;&e;&e;&e;&e;&e;\"" > "" +
+                    ""<!ENTITY g \""&f;&f;&f;&f;&f;&f;&f;&f;&f;&f;\"" > "" +
+                    ""<!ENTITY h \""&g;&g;&g;&g;&g;&g;&g;&g;&g;&g;\"" > "" +
+                    ""<!ENTITY i \""&h;&h;&h;&h;&h;&h;&h;&h;&h;&h;\"" > "" +
+                    ""<!ENTITY j \""&i;&i;&i;&i;&i;&i;&i;&i;&i;&i;\"" > "" +
+                    ""<!ENTITY k \""&j;&j;&j;&j;&j;&j;&j;&j;&j;&j;\"" > "" +
+                    ""<!ENTITY l \""&k;&k;&k;&k;&k;&k;&k;&k;&k;&k;\"" > "" +
+                    ""<!ENTITY m \""&l;&l;&l;&l;&l;&l;&l;&l;&l;&l;\"" > "" +
+                    ""<!ENTITY n \""&m;&m;&m;&m;&m;&m;&m;&m;&m;&m;\"" > "" +
+                    ""<!ENTITY o \""&n;&n;&n;&n;&n;&n;&n;&n;&n;&n;\"" > "" +
+                    ""<!ENTITY p \""&o;&o;&o;&o;&o;&o;&o;&o;&o;&o;\"" > "" +
+                    ""<!ENTITY q \""&p;&p;&p;&p;&p;&p;&p;&p;&p;&p;\"" > "" +
+                    ""<!ENTITY r \""&q;&q;&q;&q;&q;&q;&q;&q;&q;&q;\"" > "" +
+                    ""<!ENTITY s \""&r;&r;&r;&r;&r;&r;&r;&r;&r;&r;\"" > "" +
+                    ""]> "" +
+                    ""<kaboom>&s;</kaboom>"").getBytes(StandardCharsets.UTF_8);
+
+    //Set a reasonable amount of time as the timeout
+    //Make sure that the test apparatus actually works.
+    @Test(timeout = 20000)
+    public void testVulnerableParser() throws Exception {
+        byte[] bytes = ""<?xml version=\""1.0\"" encoding=\""UTF-8\""?><document>blah</document>"".getBytes(StandardCharsets.UTF_8);
+        byte[] injected = injectXML(bytes, ENTITY_EXPANSION_BOMB);
+
+        Thread thread = new Thread() {
+            @Override
+            public void run() {
+                try {
+                    parse(""injected"", new ByteArrayInputStream(injected), new XMLTestBase.VulnerableSAXParser());
+                } catch (Exception e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        };
+        thread.start();
+        Thread.sleep(10000);
+        assertTrue(thread.isAlive());
+        thread.interrupt();
+
+    }"
+backend,https://github.com/openartcoded/backend/blob/912aa83a5e4b569abb691d055b1fafb65a354548/artcoded/src/main/java/tech/artcoded/websitev2/upload/BackupFilesAction.java#L70,912aa83a5e4b569abb691d055b1fafb65a354548,ZipFile.ZipFile,"// provide null file as parameter
+@Test
+public void testZipFileConstructorThrowsIllegalArgumentExceptionWhenFileParameterIsNull() {
+  expectedException.expect(IllegalArgumentException.class);
+  expectedException.expectMessage(""input zip file parameter is null"");
+
+  new ZipFile((File) null);
+}"
+badlion-src,https://github.com/routerabfrage/badlion-src/blob/93a099e711f1e91f432fcf2aff084cf73d6b2c82/org/apache/http/client/utils/URIUtils.java,93a099e711f1e91f432fcf2aff084cf73d6b2c82,"URIBuilder.URIBuider, URIBuilder.setHost,URIBuilder.build, URIBuilder.toString","@Test
+    public void testMalformedPath() throws Exception {
+        final String path = ""@notexample.com/mypath"";
+        final URI uri = new URIBuilder(path).setHost(""example.com"").build();
+        Assert.assertEquals(""example.com"", uri.getHost());
+    }"
+byoc-tool,https://github.com/sentinel-hub/byoc-tool/blob/4a64c1d35e973fea0468ace0451a69c86c40bbbb/src/main/java/com/sinergise/sentinel/byoctool/tiff/TiffCompoundDirectory.java,4a64c1d35e973fea0468ace0451a69c86c40bbbb,"ImageReader.read, ImageIO.createImageInputStream","@Test(timeout = 1000L) public void testInfiniteLoopCorrupt() throws IOException { ImageReader reader = createReader(); try (ImageInputStream iis = ImageIO.createImageInputStream(getClassLoaderResource(""/broken-jpeg/110115680-6d6dce80-7d84-11eb-99df-4cb21df3b09f.jpeg""))) { reader.setInput(iis); try { reader.read(0, null); } catch (IIOException expected) { assertThat(expected.getMessage(), allOf(containsString(""SOF""), containsString(""stream""))); } } }"
+bysj,https://github.com/tommenx/bysj/blob/db19a9103caaaec72dd6ab88ca6c86e3657e1bec/search/src/main/java/util/Util.java#L38,db19a9103caaaec72dd6ab88ca6c86e3657e1bec,Parser.parse,"@Test(timeout = 60000)
+    public void testMultiThreaded() throws Exception {
+        XMLReaderUtils.setPoolSize(4);
+        int numThreads = XMLReaderUtils.getPoolSize()*2;
+        ParseContext[] contexts = new ParseContext[numThreads];
+        for (int i = 0; i < contexts.length; i++) {
+            contexts[i] = new ParseContext();
+        }
+
+        testMultiThreaded(new AutoDetectParser(), contexts, numThreads, 2,
+                new FileFilter() {
+                    @Override
+                    public boolean accept(File pathname) {
+                        if (pathname.getName().equals(""testWORD_2006ml.xml"")) {
+                            return true;
+                        }
+                        return false;
+                    }
+                });
+
+    }"
+cde,https://github.com/webdetails/cde/blob/513d7a45d6ebb3a73df47163d3762115d4509294/core/impl/src/main/java/pt/webdetails/cdf/dd/model/inst/writer/cdfrunjs/components/amd/CdfRunJsDataSourceComponentWriter.java#L147,513d7a45d6ebb3a73df47163d3762115d4509294, FilenameUtils.normalize,"@Test
+public void testNormalize() throws Exception {
+             // IO-556
+    assertEquals(null, FilenameUtils.normalize(""//../foo""));
+    assertEquals(null, FilenameUtils.normalize(""\\\\..\\foo""));
+
+
+} "
+collect,https://github.com/openforis/collect/blob/d292f59c8753d7eeea8b20439503e2d5b177c853/collect-server/src/main/java/org/openforis/collect/utils/ZipFile.java#L16,d292f59c8753d7eeea8b20439503e2d5b177c853,ZipFile.ZipFile,"// provide null file as parameter
+@Test
+public void testZipFileConstructorThrowsIllegalArgumentExceptionWhenFileParameterIsNull() {
+  expectedException.expect(IllegalArgumentException.class);
+  expectedException.expectMessage(""input zip file parameter is null"");
+
+  new ZipFile((File) null);
+}
+"
+commerce,https://github.com/huangsigit/commerce/blob/899f81c2080bfa4223176e4bd06c701b4d50958c/src/main/java/com/egao/common/core/utils/JSONUtil.java#L38,899f81c2080bfa4223176e4bd06c701b4d50958c,JSON.parseObject,"public void test_exception() throws Exception {
+                RuntimeException ex = new RuntimeException(""e1"");
+                String text = JSON.toJSONString(ex);
+                System.out.println(text);
+
+
+                Object obj = JSON.parse(text);
+                assertTrue(obj instanceof Map);
+
+                RuntimeException ex2 = (RuntimeException) JSON.parseObject(text, Throwable.class);
+        }"
+communote-server,https://github.com/Communote/communote-server/blob/e6a3541054baa7ad26a4eccbbdd7fb8937dead0c/communote/core/src/main/java/com/communote/server/core/user/security/BcryptPasswordHashFunction.java#L40,e6a3541054baa7ad26a4eccbbdd7fb8937dead0c,OpenBSDBCrypt.checkPassword,"public void performTest()
+        throws Exception
+    {
+        byte[] salt = new byte[16];
+
+        int costFactor = 4;
+        SecureRandom random = new SecureRandom();
+        
+        for (int i = 0; i < 1000; i++)
+        {
+            random.nextBytes(salt);
+            final String tokenString = OpenBSDBCrypt
+                .generate(""test-token"".toCharArray(), salt, costFactor);
+
+            isTrue(OpenBSDBCrypt.checkPassword(tokenString, ""test-token"".toCharArray()));
+            isTrue(!OpenBSDBCrypt.checkPassword(tokenString, ""wrong-token"".toCharArray()));
+        }
+    }"
+core-ng-demo-project,https://github.com/neowu/core-ng-demo-project/blob/f5e39ffbd0ba0f14c3b50530dbe93894db8d4f89/benchmark/src/main/java/core/framework/json/JSONBenchmark.java,f5e39ffbd0ba0f14c3b50530dbe93894db8d4f89,ObjectMapper.readValue(...)," private final ObjectMapper MAPPER = newMapper();
+@Test(timeout = 100)
+    public void testDeserializationAsFloatEdgeCase08() throws Exception
+    {
+        String input = ""1e10000000"";
+        Instant value = MAPPER.readValue(input, Instant.class);
+        assertEquals(0, value.getEpochSecond());
+    }"
+corese,https://github.com/Wimmics/corese/blob/27ad57ca243aa04bc5ebde5a96214dd38934c1e9/sparql/src/main/java/fr/inria/corese/sparql/datatype/extension/CoreseXML.java#L116,27ad57ca243aa04bc5ebde5a96214dd38934c1e9,"XML.toJSONObject, JSONML.toJSONObject","@Test
+    public void testMaxNestingDepthOf42IsRespected() {
+        final String wayTooLongMalformedXML = new String(new char[6000]).replace(""\0"", ""<a>"");
+
+        final int maxNestingDepth = 42;
+
+        try {
+            XML.toJSONObject(wayTooLongMalformedXML, XMLParserConfiguration.ORIGINAL.withMaxNestingDepth(maxNestingDepth));
+
+            fail(""Expecting a JSONException"");
+        } catch (JSONException e) {
+            assertTrue(""Wrong throwable thrown: not expecting message <"" + e.getMessage() + "">"",
+                e.getMessage().startsWith(""Maximum nesting depth of "" + maxNestingDepth));
+        }
+    }
+"
+curso-fundamentos-java-e-orientacao-a-objetos,https://github.com/algaworks/curso-fundamentos-java-e-orientacao-a-objetos/blob/4a6386221335b4e90f77769b2c71653f80e22360/Aulas/XML%20Basico/LendoProduto.java,4a6386221335b4e90f77769b2c71653f80e22360,XStream.fromXML,"@Test
+public void testCannotInjectConvertImageIOContainsFilterWithUnconfiguredSecurityFramework() {
+    if (JVM.isVersion(7)) {
+        final String xml = """"
+            + ""<string class='javax.imageio.spi.FilterIterator'>\n""
+            + "" <iter class='java.util.ArrayList$Itr'>\n""
+            + ""   <cursor>0</cursor>\n""
+            + ""   <lastRet>1</lastRet>\n""
+            + ""   <expectedModCount>1</expectedModCount>\n""
+            + ""   <outer-class>\n""
+            + ""     <com.thoughtworks.acceptance.SecurityVulnerabilityTest_-Exec/>\n""
+            + ""   </outer-class>\n""
+            + "" </iter>\n""
+            + "" <filter class='javax.imageio.ImageIO$ContainsFilter'>\n""
+            + ""   <method>\n""
+            + ""     <class>com.thoughtworks.acceptance.SecurityVulnerabilityTest$Exec</class>\n""
+            + ""     <name>exec</name>\n""
+            + ""     <parameter-types/>\n""
+            + ""   </method>\n""
+            + ""   <name>exec</name>\n""
+            + "" </filter>\n""
+            + "" <next/>\n""
+            + ""</string>"";
+
+        try {
+            xstream.fromXML(xml);
+            fail(""Thrown "" + XStreamException.class.getName() + "" expected"");
+        } catch (final XStreamException e) {
+            assertTrue(e.getMessage().indexOf(""javax.imageio.ImageIO$ContainsFilter"") >= 0);
+        }
+        assertEquals(0, BUFFER.length());
+    }
+}"
+density-converter,https://github.com/patrickfav/density-converter/blob/e70dcade173380e3ccff7cdbf1890d7d0a0173d0/src/main/java/at/favre/tools/dconvert/util/ImageUtil.java,e70dcade173380e3ccff7cdbf1890d7d0a0173d0,"ImageReader.read, ImageIO.createImageInputStream","@Test(timeout = 1000L) public void testInfiniteLoopCorrupt() throws IOException { ImageReader reader = createReader(); try (ImageInputStream iis = ImageIO.createImageInputStream(getClassLoaderResource(""/broken-jpeg/110115680-6d6dce80-7d84-11eb-99df-4cb21df3b09f.jpeg""))) { reader.setInput(iis); try { reader.read(0, null); } catch (IIOException expected) { assertThat(expected.getMessage(), allOf(containsString(""SOF""), containsString(""stream""))); } } }"
+druid,https://github.com/apache/druid/blob/078d5ac59063476c0905a4c71b180bff9ac220cd/processing/src/main/java/org/apache/druid/java/util/common/jackson/JacksonUtils.java#L61,078d5ac59063476c0905a4c71b180bff9ac220cd,ObjectMapper.readValue,"package com.fasterxml.jackson.databind.interop;
+
+import com.fasterxml.jackson.databind.*;
+
+/**
+ * Test case(s) to guard against handxxx of types that are illegal to handle
+ * due to security constraints.
+ */
+public class IllegalTypesCheckTest extends BaseMapTest
+{
+    static class Bean1599 {
+        public int id;
+        public Object obj;
+    }
+
+    public void testIssue1599() throws Exception
+    {
+        final String JSON = aposToQuotes(
+ ""{'id': 124,\n""
++"" 'obj':[ 'com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl',\n""
++""  {\n""
++""    'transletBytecodes' : [ 'AAIAZQ==' ],\n""
++""    'transletName' : 'a.b',\n""
++""    'outputProperties' : { }\n""
++""  }\n""
++"" ]\n""
++""}""
+        );
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enableDefaultTyping();
+        try {
+            mapper.readValue(JSON, Bean1599.class);
+            fail(""Should not pass"");
+        } catch (JsonMappingException e) {
+            verifyException(e, ""Illegal type"");
+            verifyException(e, ""to deserialize"");
+            verifyException(e, ""prevented for security reasons"");
+        }
+    }
+}"
+elasticsearch-maven-plugin,https://github.com/datadotworld/elasticsearch-maven-plugin/blob/51706d756f2dc36f1b5542f7cded6cba62c22f15/src/main/java/com/github/alexcojocaru/mojo/elasticsearch/v2/util/ArchiveUtil.java#L43,51706d756f2dc36f1b5542f7cded6cba62c22f15,"UnArchiver.extract, ZipUnArchiver.extract, TarGZipUnArchiver.extract"," private ZipUnArchiver getZipUnArchiver( File testJar ) throws Exception
+    {
+        ZipUnArchiver zu = (ZipUnArchiver) lookup( UnArchiver.ROLE, ""zip"" );
+        zu.setSourceFile( testJar );
+        return zu;
+    }
+
+public void testExtractingZipWithEntryOutsideDestDirThrowsException()
+            throws Exception
+    {
+        Exception ex = null;
+        String s = ""target/zip-unarchiver-slip-tests"";
+        File testZip = new File( getBasedir(), ""src/test/zips/zip-slip.zip"" );
+        File outputDirectory = new File( getBasedir(), s );
+
+        FileUtils.deleteDirectory( outputDirectory );
+
+        try
+        {
+            ZipUnArchiver zu = getZipUnArchiver( testZip );
+            zu.extract( """", outputDirectory );
+        }
+        catch ( Exception e )
+        {
+            ex = e;
+        }
+
+        assertNotNull( ex );
+        assertTrue( ex.getMessage().startsWith( ""Entry is outside of the target directory"" ) );
+    }"
+ets-wfs20,https://github.com/opengeospatial/ets-wfs20/blob/3fdf6e41680515e8f497f6d62c108bc04625f008/src/main/java/org/opengis/cite/iso19142/TestNGController.java#L112,3fdf6e41680515e8f497f6d62c108bc04625f008, FilenameUtils.normalize,"@Test
+public void testNormalize() throws Exception {
+             // IO-556
+    assertEquals(null, FilenameUtils.normalize(""//../foo""));
+    assertEquals(null, FilenameUtils.normalize(""\\\\..\\foo""));
+
+
+} "
+filedossier,https://github.com/AvtorDiziak/filedossier/blob/2d3930425fa577c7c410bca8efe3d3221fc6c08a/filedossier-functions/src/main/java/ru/ilb/filedossier/functions/MapRuntimeFunction.java#L52,2d3930425fa577c7c410bca8efe3d3221fc6c08a,"JsonMapObjectReaderWriter.fromJson
+JsonMapObjectReaderWriter.fromJsonToJsonObject","@Test(expected = UncheckedIOException.class)
+    public void testMalformedInput() throws Exception {
+        JsonMapObjectReaderWriter jsonMapObjectReaderWriter = new JsonMapObjectReaderWriter();
+        String s = ""{\""nonce\"":\""\"",:V\""'"";
+        jsonMapObjectReaderWriter.fromJson(s);
+    }
+"
+findbugs,https://github.com/tonydamage/findbugs/blob/fd7ec8b5cc0b1b143589674cdcdb901fa5dc0dda/,fd7ec8b5cc0b1b143589674cdcdb901fa5dc0dda,"DocumentHelper.createElement, Branch.addElement 
+","@Test(expectedExceptions = IllegalArgumentException.class)
+    public void createElementGT() {
+        DocumentHelper.createElement(""element>name"");
+    }"
+gobblin,https://github.com/apache/gobblin/blob/44a7e1a27cc73387cf309487f45895801984059d/gobblin-metastore/src/main/java/org/apache/gobblin/metastore/util/MySqlJdbcUrl.java#L51,44a7e1a27cc73387cf309487f45895801984059d,"URIBuilder.URIBuider, URIBuilder.setHost,URIBuilder.build, URIBuilder.toString","@Test
+    public void testMalformedPath() throws Exception {
+        final String path = ""@notexample.com/mypath"";
+        final URI uri = new URIBuilder(path).setHost(""example.com"").build();
+        Assert.assertEquals(""example.com"", uri.getHost());
+    }"
+graphicsfuzz,https://github.com/OSSSP/graphicsfuzz/blob/897a7d498952f8fa45718be6f772d9235c1bdde3/zip-helper/src/main/java/com/graphicsfuzz/zip/ZipFromZip.java#L102C25-L102C40,897a7d498952f8fa45718be6f772d9235c1bdde3,"ZipEncoding.encode, ZipArchiveOutputStream.putArchiveEntry","@Test
+    public void partialSurrogatePair() {
+        NioZipEncoding e = new NioZipEncoding(StandardCharsets.US_ASCII, false);
+        ByteBuffer bb = e.encode(""\ud83c"");
+        final int off = bb.arrayOffset();
+        byte[] result = Arrays.copyOfRange(bb.array(), off, off + bb.limit() - bb.position());
+        Assert.assertEquals(0, result.length);
+    }"
+hadoop,https://github.com/apache/hadoop/blob/0dbe1d3284498b06fc53af9c093682f58d579427/hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/security/SaslRpcServer.java#L189,0dbe1d3284498b06fc53af9c093682f58d579427,"Base64.decode, Base64.decodeBase64","private static final String[] BASE64_IMPOSSIBLE_CASES = {
+        ""ZE=="",
+        ""ZmC="",
+        ""Zm9vYE=="",
+        ""Zm9vYmC="",
+    };
+    
+@Test
+    public void testBase64ImpossibleSamples() {
+        Base64 codec = new Base64();
+        for (String s : BASE64_IMPOSSIBLE_CASES) {
+            try {
+                codec.decode(s);
+                fail();
+            } catch (IllegalArgumentException ex) {
+                // expected
+            }
+        }
+    }"
+ia-recruiter,https://github.com/wlainer/ia-recruiter/blob/95567676de877c5207069bd6f282b4ee343a01d8/src/main/java/com/vanhackathon/BasicNameFinder.java,95567676de877c5207069bd6f282b4ee343a01d8,Parser.parse,"package com.github.loa.parser.service;
+
+import com.github.loa.document.service.domain.DocumentType;
+import com.github.loa.parser.domain.DocumentMetadata;
+import com.github.pemistahl.lingua.api.LanguageDetector;
+import org.apache.tika.exception.TikaException;
+import org.apache.tika.parser.Parser;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.UUID;
+
+import static org.mockito.Mockito.*;
+
+@RunWith(MockitoJUnitRunner.class)
+public class DocumentDataParserTest {
+
+    @Mock
+    private Parser documentParser;
+
+    @Mock
+    private LanguageDetector languageDetector;
+
+    @InjectMocks
+    private DocumentDataParser documentDataParser;
+
+    private InputStream malformedZipInputStream;
+
+    @Before
+    public void setUp() throws IOException {
+        // Replace with the path to the testZIP_quine.zip file
+        String drosteZipPath = ""path/to/testZIP_quine.zip"";
+        byte[] drosteZipBytes = Files.readAllBytes(Paths.get(drosteZipPath));
+        malformedZipInputStream = new ByteArrayInputStream(drosteZipBytes);
+    }
+
+    @Test(expected = TikaException.class)
+    public void testParseDocumentMetadata_vulnerableToCVE_2019_10094() {
+        UUID documentId = UUID.randomUUID();
+        DocumentType documentType = DocumentType.PDF;
+
+        DocumentMetadata metadata = documentDataParser.parseDocumentMetadata(documentId, documentType, malformedZipInputStream);
+    }
+}"
+james-project,https://github.com/apache/james-project/blob/056af8c6a7c4c0e15065ea0f01e482fe1b839f6e/mailbox/backup/src/main/java/org/apache/james/mailbox/backup/zip/Zipper.java#L97,056af8c6a7c4c0e15065ea0f01e482fe1b839f6e,"ZipEncoding.encode, ZipArchiveOutputStream.putArchiveEntry","@Test
+    public void partialSurrogatePair() {
+        NioZipEncoding e = new NioZipEncoding(StandardCharsets.US_ASCII, false);
+        ByteBuffer bb = e.encode(""\ud83c"");
+        final int off = bb.arrayOffset();
+        byte[] result = Arrays.copyOfRange(bb.array(), off, off + bb.limit() - bb.position());
+        Assert.assertEquals(0, result.length);
+    }"
+jlogstash,https://github.com/DTStack/jlogstash/blob/abe9fb4439c68ffa1341d4f8976d33afb6922f66/pipeline/inputs/file/src/main/java/com/dtstack/jlogstash/inputs/ReadRarFile.java#L129,abe9fb4439c68ffa1341d4f8976d33afb6922f66,new Archive,"    @Test
+    public void testTikaDocs() throws Exception {
+        String[] expected = {""testEXCEL.xls"", ""13824"",
+            ""testHTML.html"", ""167"",
+            ""testOpenOffice2.odt"", ""26448"",
+            ""testPDF.pdf"", ""34824"",
+            ""testPPT.ppt"", ""16384"",
+            ""testRTF.rtf"", ""3410"",
+            ""testTXT.txt"", ""49"",
+            ""testWORD.doc"", ""19456"",
+            ""testXML.xml"", ""766""};
+
+
+        File f = new File(getClass().getResource(""tika-documents.rar"").toURI());
+        try (Archive archive = new Archive(f)) {
+            assertThat(archive.isPasswordProtected()).isFalse();
+            assertThat(archive.isEncrypted()).isFalse();
+
+            for (int i = 0; i < expected.length; i += 2) {
+                FileHeader fileHeader = archive.nextFileHeader();
+                assertThat(fileHeader).isNotNull();
+                assertThat(fileHeader.getFileName()).contains(expected[i]);
+                assertThat(fileHeader.getUnpSize()).isEqualTo(Long.parseLong(expected[i + 1]));
+                assertThat(fileHeader.getFullUnpackSize()).isEqualTo(fileHeader.getUnpSize());
+            }
+
+            assertThat(archive.nextFileHeader()).isNull();
+        }
+    }"
+knetbuilder,https://github.com/Rothamsted/knetbuilder/blob/24cc998ebd14f83972d7816fc630663ce80cb59c/ondex-base/core/marshal/src/main/java/net/sourceforge/ondex/marshal/Marshaller.java#L47,24cc998ebd14f83972d7816fc630663ce80cb59c,XStream.fromXML,"@Test
+public void testCannotInjectConvertImageIOContainsFilterWithUnconfiguredSecurityFramework() {
+    if (JVM.isVersion(7)) {
+        final String xml = """"
+            + ""<string class='javax.imageio.spi.FilterIterator'>\n""
+            + "" <iter class='java.util.ArrayList$Itr'>\n""
+            + ""   <cursor>0</cursor>\n""
+            + ""   <lastRet>1</lastRet>\n""
+            + ""   <expectedModCount>1</expectedModCount>\n""
+            + ""   <outer-class>\n""
+            + ""     <com.thoughtworks.acceptance.SecurityVulnerabilityTest_-Exec/>\n""
+            + ""   </outer-class>\n""
+            + "" </iter>\n""
+            + "" <filter class='javax.imageio.ImageIO$ContainsFilter'>\n""
+            + ""   <method>\n""
+            + ""     <class>com.thoughtworks.acceptance.SecurityVulnerabilityTest$Exec</class>\n""
+            + ""     <name>exec</name>\n""
+            + ""     <parameter-types/>\n""
+            + ""   </method>\n""
+            + ""   <name>exec</name>\n""
+            + "" </filter>\n""
+            + "" <next/>\n""
+            + ""</string>"";
+
+        try {
+            xstream.fromXML(xml);
+            fail(""Thrown "" + XStreamException.class.getName() + "" expected"");
+        } catch (final XStreamException e) {
+            assertTrue(e.getMessage().indexOf(""javax.imageio.ImageIO$ContainsFilter"") >= 0);
+        }
+        assertEquals(0, BUFFER.length());
+    }
+}"
+kylin,https://github.com/apache/kylin/blob/443c2523e27e86ed397c526f741db62a805b95c4/server-base/src/main/java/org/apache/kylin/rest/service/KylinUserService.java,443c2523e27e86ed397c526f741db62a805b95c4,BCryptPasswordEncoder.encode,"@Test(expected = IllegalArgumentException.class)
+        public void encodeNullRawPassword() {
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                encoder.encode(null);
+        }"
+library-of-alexandria,https://github.com/bottomless-archive-project/library-of-alexandria/blob/c22277a14b2d1a05db69690b41898ee09624d8fb/loa-service/loa-document-parser-service/src/main/java/com/github/loa/parser/service/DocumentDataParser.java#L55,c22277a14b2d1a05db69690b41898ee09624d8fb,Parser.parse,"@Test(timeout = 60000)
+    public void testMultiThreaded() throws Exception {
+        XMLReaderUtils.setPoolSize(4);
+        int numThreads = XMLReaderUtils.getPoolSize()*2;
+        ParseContext[] contexts = new ParseContext[numThreads];
+        for (int i = 0; i < contexts.length; i++) {
+            contexts[i] = new ParseContext();
+        }
+
+        testMultiThreaded(new AutoDetectParser(), contexts, numThreads, 2,
+                new FileFilter() {
+                    @Override
+                    public boolean accept(File pathname) {
+                        if (pathname.getName().equals(""testWORD_2006ml.xml"")) {
+                            return true;
+                        }
+                        return false;
+                    }
+                });
+
+    }"
+light-4j,https://github.com/networknt/light-4j/blob/68233ba24b585f4fa776781eb01b78fbc5d19220/config/src/main/java/com/networknt/config/JsonMapper.java#L34,68233ba24b585f4fa776781eb01b78fbc5d19220,ObjectMapper.readValue," private final ObjectMapper MAPPER = newMapper();
+@Test(timeout = 100)
+    public void testDeserializationAsFloatEdgeCase08() throws Exception
+    {
+        String input = ""1e10000000"";
+        Instant value = MAPPER.readValue(input, Instant.class);
+        assertEquals(0, value.getEpochSecond());
+    }"
+metersphere,https://github.com/metersphere/metersphere/blob/729d795443fe6833331d072d944913666b2a6bff/framework/sdk-parent/jmeter/src/main/java/org/apache/jmeter/assertions/XMLAssertion.java#L109,729d795443fe6833331d072d944913666b2a6bff,"XML.toJSONObject, JSONML.toJSONObject","@Test
+    public void testMaxNestingDepthOf42IsRespected() {
+        final String wayTooLongMalformedXML = new String(new char[6000]).replace(""\0"", ""<a>"");
+
+        final int maxNestingDepth = 42;
+
+        try {
+            XML.toJSONObject(wayTooLongMalformedXML, XMLParserConfiguration.ORIGINAL.withMaxNestingDepth(maxNestingDepth));
+
+            fail(""Expecting a JSONException"");
+        } catch (JSONException e) {
+            assertTrue(""Wrong throwable thrown: not expecting message <"" + e.getMessage() + "">"",
+                e.getMessage().startsWith(""Maximum nesting depth of "" + maxNestingDepth));
+        }
+    }"
+nacos,https://github.com/alibaba/nacos/blob/a19d3fd068262e2047ee2b1a6a1677b6a18e1741/console/src/main/java/com/alibaba/nacos/console/utils/PasswordEncoderUtil.java#L29,a19d3fd068262e2047ee2b1a6a1677b6a18e1741,BCryptPasswordEncoder.encode,"@Test(expected = IllegalArgumentException.class)
+        public void encodeNullRawPassword() {
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                encoder.encode(null);
+        }"
+netarchivesuite,https://github.com/netarchivesuite/netarchivesuite/blob/01b069f8bdaa65862adbd40c6dae2c5039389e1f/common/common-core/src/main/java/dk/netarkivet/common/utils/SimpleXml.java#L74,01b069f8bdaa65862adbd40c6dae2c5039389e1f,"DocumentHelper.createElement, Branch.addElement 
+","@Test(expectedExceptions = IllegalArgumentException.class)
+    public void createElementGT() {
+        DocumentHelper.createElement(""element>name"");
+    }"
+ole,https://github.com/openlibraryenvironment/ole/blob/9f7e33c6b79eab3e2b6fda1924852aa4102b2113/ole-common/ole-utility/src/main/java/org/kuali/ole/QualifiedDublinRecordHandler.java#L47,9f7e33c6b79eab3e2b6fda1924852aa4102b2113, XStream.fromXML,"public void testDeniedInstanceOfVoid() { try { xstream.fromXML(""<void/>""); fail(""Thrown "" + ForbiddenClassException.class.getName() + "" expected""); } catch (final ForbiddenClassException e) { // OK } }"
+pay-java-parent,https://github.com/egzosn/pay-java-parent/blob/f4f5b8f80a78be1897eb60403aae33dc630a76ec/pay-java-common/src/main/java/com/egzosn/pay/common/util/sign/encrypt/Base64.java#L18,f4f5b8f80a78be1897eb60403aae33dc630a76ec,"Base64.decode, Base64.decodeBase64","private static final String[] BASE64_IMPOSSIBLE_CASES = {
+        ""ZE=="",
+        ""ZmC="",
+        ""Zm9vYE=="",
+        ""Zm9vYmC="",
+    };
+    
+@Test
+    public void testBase64ImpossibleSamples() {
+        Base64 codec = new Base64();
+        for (String s : BASE64_IMPOSSIBLE_CASES) {
+            try {
+                codec.decode(s);
+                fail();
+            } catch (IllegalArgumentException ex) {
+                // expected
+            }
+        }
+    }"
+pmd,https://github.com/pmd/pmd/blob/411be4ac0082236cece7d88a4e02f6e972683213/pmd-doc/src/main/java/net/sourceforge/pmd/docs/RuleSetUtils.java#L54,411be4ac0082236cece7d88a4e02f6e972683213, FilenameUtils.normalize,"@Test
+public void testNormalize() throws Exception {
+             // IO-556
+    assertEquals(null, FilenameUtils.normalize(""//../foo""));
+    assertEquals(null, FilenameUtils.normalize(""\\\\..\\foo""));
+
+
+} "
+pmq,https://github.com/ppdaicorp/pmq/blob/86e2d931c99d7fb65a2c1e2388667a66bc132b66/mq-client/mq-core/src/main/java/com/ppdai/infrastructure/mq/biz/common/util/JsonUtil.java#L67,86e2d931c99d7fb65a2c1e2388667a66bc132b66,ObjectMapper.readValue,"package com.fasterxml.jackson.databind.interop;
+
+import com.fasterxml.jackson.databind.*;
+
+/**
+ * Test case(s) to guard against handxxx of types that are illegal to handle
+ * due to security constraints.
+ */
+public class IllegalTypesCheckTest extends BaseMapTest
+{
+    static class Bean1599 {
+        public int id;
+        public Object obj;
+    }
+
+    public void testIssue1599() throws Exception
+    {
+        final String JSON = aposToQuotes(
+ ""{'id': 124,\n""
++"" 'obj':[ 'com.sun.org.apache.xalan.internal.xsltc.trax.TemplatesImpl',\n""
++""  {\n""
++""    'transletBytecodes' : [ 'AAIAZQ==' ],\n""
++""    'transletName' : 'a.b',\n""
++""    'outputProperties' : { }\n""
++""  }\n""
++"" ]\n""
++""}""
+        );
+        ObjectMapper mapper = new ObjectMapper();
+        mapper.enableDefaultTyping();
+        try {
+            mapper.readValue(JSON, Bean1599.class);
+            fail(""Should not pass"");
+        } catch (JsonMappingException e) {
+            verifyException(e, ""Illegal type"");
+            verifyException(e, ""to deserialize"");
+            verifyException(e, ""prevented for security reasons"");
+        }
+    }
+}"
+powertac-core,https://github.com/powertac/powertac-core/blob/1167f29aeb2c6b71544dbf55e42a72d5399c98bd/common/src/main/java/org/powertac/common/XMLMessageConverter.java#L104,1167f29aeb2c6b71544dbf55e42a72d5399c98bd,XStream.fromXML,"@Test
+public void testCannotInjectConvertImageIOContainsFilterWithUnconfiguredSecurityFramework() {
+    if (JVM.isVersion(7)) {
+        final String xml = """"
+            + ""<string class='javax.imageio.spi.FilterIterator'>\n""
+            + "" <iter class='java.util.ArrayList$Itr'>\n""
+            + ""   <cursor>0</cursor>\n""
+            + ""   <lastRet>1</lastRet>\n""
+            + ""   <expectedModCount>1</expectedModCount>\n""
+            + ""   <outer-class>\n""
+            + ""     <com.thoughtworks.acceptance.SecurityVulnerabilityTest_-Exec/>\n""
+            + ""   </outer-class>\n""
+            + "" </iter>\n""
+            + "" <filter class='javax.imageio.ImageIO$ContainsFilter'>\n""
+            + ""   <method>\n""
+            + ""     <class>com.thoughtworks.acceptance.SecurityVulnerabilityTest$Exec</class>\n""
+            + ""     <name>exec</name>\n""
+            + ""     <parameter-types/>\n""
+            + ""   </method>\n""
+            + ""   <name>exec</name>\n""
+            + "" </filter>\n""
+            + "" <next/>\n""
+            + ""</string>"";
+
+        try {
+            xstream.fromXML(xml);
+            fail(""Thrown "" + XStreamException.class.getName() + "" expected"");
+        } catch (final XStreamException e) {
+            assertTrue(e.getMessage().indexOf(""javax.imageio.ImageIO$ContainsFilter"") >= 0);
+        }
+        assertEquals(0, BUFFER.length());
+    }
+}"
+roubsite,https://github.com/lonesafe/roubsite/blob/34a2d22da32395272de0d7f4a13e94630e8206ca/,34a2d22da32395272de0d7f4a13e94630e8206ca,ObjectMapper.readValue," private final ObjectMapper MAPPER = newMapper();
+@Test(timeout = 100)
+    public void testDeserializationAsFloatEdgeCase08() throws Exception
+    {
+        String input = ""1e10000000"";
+        Instant value = MAPPER.readValue(input, Instant.class);
+        assertEquals(0, value.getEpochSecond());
+    }"
+rtds-test,https://github.com/lala7573/rtds-test/blob/07e7e175665b5426c998ab51e7462f73a61b8d1a/src/main/java/util/JsonUtils.java,07e7e175665b5426c998ab51e7462f73a61b8d1a,ObjectMapper.readValue," private final ObjectMapper MAPPER = newMapper();
+@Test(timeout = 100)
+    public void testDeserializationAsFloatEdgeCase08() throws Exception
+    {
+        String input = ""1e10000000"";
+        Instant value = MAPPER.readValue(input, Instant.class);
+        assertEquals(0, value.getEpochSecond());
+    }"
+spring-data-commons,https://github.com/singh4java/spring-data-commons/blob/0237760345faa011bdc6639ec838790be3d41e9b/src/test/java/org/springframework/data/mapping/context/AbstractMappingContextUnitTests.java,0237760345faa011bdc6639ec838790be3d41e9b,PropertyPath.from,"@Test // DATACMNS-1285
+        public void rejectsTooLongPath() {
+
+                String source = ""foo.bar"";
+
+                for (int i = 0; i < 9; i++) {
+                        source = source + ""."" + source;
+                }
+
+                assertThat(source.split(""\\."").length, is(greaterThan(1000)));
+
+                final String path = source;
+
+                exception.expect(IllegalArgumentException.class);
+
+                PropertyPath.from(path, Left.class);
+        }"
+spring-data-mongodb,https://github.com/spring-projects/spring-data-mongodb/blob/c2fc09e3242ae443ca3b50babf0461551bff89f2/spring-data-mongodb/src/main/java/org/springframework/data/mongodb/core/convert/QueryMapper.java#L256,c2fc09e3242ae443ca3b50babf0461551bff89f2,PropertyPath.from,"@Test // DATACMNS-1285
+        public void rejectsTooLongPath() {
+                String source = ""foo.bar"";
+                for (int i = 0; i < 9; i++) {
+                        source = source + ""."" + source;
+                }
+                assertThat(source.split(""\\."").length, is(greaterThan(1000)));
+                final String path = source;
+                exception.expect(IllegalArgumentException.class);
+                PropertyPath.from(path, Left.class);
+        }
+"
+storm,https://github.com/someth2say/storm/blob/ae259205f32b7467f44e8b492ad0b0fc514a0151/src/main/java/org/someth2say/storm/utils/SerializationUtils.java#L48,ae259205f32b7467f44e8b492ad0b0fc514a0151,ObjectMapper.createParser,"package com.fasterxml.jackson.dataformat.cbor;
+
+import java.io.ByteArrayOutputStream;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.JsonToken;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+// Mostly for [dataformats-binary#186]: corrupt encoding indicating humongous payload
+public class BrokenLongBinary186Test extends CBORTestBase
+{
+    private final ObjectMapper MAPPER = cborMapper();
+
+    /*
+    /**********************************************************************
+    /* First regular, read-it-all access, from non-chunked
+    /**********************************************************************
+     */
+
+    // [dataformats-binary#186]
+    public void testCorruptVeryLongBinary() throws Exception {
+        // Let's do about 2 GB to likely trigger failure
+        _testCorruptLong(1_999_999_999, 95000);
+    }
+
+    // [dataformats-binary#186]
+    public void testCorruptQuiteLongBinary() throws Exception {
+        // Value below limit for chunked handxxx
+        _testCorruptLong(CBORParser.LONGEST_NON_CHUNKED_BINARY >> 1, 37);
+    }
+
+    private void _testCorruptLong(int allegedLength, int actualIncluded) throws Exception
+    {
+        JsonParser p = MAPPER.createParser(_createBrokenDoc(allegedLength, actualIncluded));
+        assertEquals(JsonToken.VALUE_EMBEDDED_OBJECT, p.nextToken());
+        try {
+            p.getBinaryValue();
+            fail(""Should fail"");
+        } catch (JsonProcessingException e) {
+            verifyException(e, ""Unexpected end-of-input for Binary value"");
+            verifyException(e, ""expected ""+allegedLength+"" bytes, only found ""+actualIncluded);
+        }
+    }
+
+    /*
+    /**********************************************************************
+    /* And then ""streaming"" access
+    /**********************************************************************
+     */
+
+    // [dataformats-binary#186]
+    public void testQuiteLongStreaming() throws Exception
+    {
+        // Can try bit shorter here, like 500 megs
+        final int allegedLength = 500_000_000;
+
+        JsonParser p = MAPPER.createParser(_createBrokenDoc(allegedLength, 72000));
+        assertEquals(JsonToken.VALUE_EMBEDDED_OBJECT, p.nextToken());
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            p.readBinaryValue(bytes);
+            fail(""Should fail"");
+        } catch (JsonProcessingException e) {
+            verifyException(e, ""Unexpected end-of-input for Binary value"");
+            verifyException(e, ""expected ""+allegedLength+"" bytes, only found 72000"");
+        }
+    }
+
+    private byte[] _createBrokenDoc(int allegedLength, int actualIncluded) throws Exception
+    {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+
+        if (allegedLength > 0xFFFF) {
+            bytes.write((byte) (CBORConstants.PREFIX_TYPE_BYTES | CBORConstants.SUFFIX_UINT32_ELEMENTS));
+            bytes.write((byte) (allegedLength >> 24));
+            bytes.write((byte) (allegedLength >> 16));
+            bytes.write((byte) (allegedLength >> 8));
+            bytes.write((byte) allegedLength);
+        } else { // assume shorter
+            bytes.write((byte) (CBORConstants.PREFIX_TYPE_BYTES | CBORConstants.SUFFIX_UINT16_ELEMENTS));
+            bytes.write((byte) (allegedLength >> 8));
+            bytes.write((byte) allegedLength);
+        }
+        // but only include couple of bytes
+        for (int i = 0; i < actualIncluded; ++i) {
+            bytes.write((byte) i);
+        }
+        return bytes.toByteArray();
+    }
+
+}"
+swim-jumpstart,https://github.com/L3Harris/swim-jumpstart/blob/9a7402cba9ab949af59b5ae20604e6d863030ea9/src/main/java/com/l3harris/swim/outputs/Output.java#L21,9a7402cba9ab949af59b5ae20604e6d863030ea9,"XML.toJSONObject, JSONML.toJSONObject","  @Test
+    public void testMaxNestingDepthOf42IsRespected() {
+        final String wayTooLongMalformedXML = new String(new char[6000]).replace(""\0"", ""<a>"");
+
+        final int maxNestingDepth = 42;
+
+        try {
+            XML.toJSONObject(wayTooLongMalformedXML, XMLParserConfiguration.ORIGINAL.withMaxNestingDepth(maxNestingDepth));
+
+            fail(""Expecting a JSONException"");
+        } catch (JSONException e) {
+            assertTrue(""Wrong throwable thrown: not expecting message <"" + e.getMessage() + "">"",
+                e.getMessage().startsWith(""Maximum nesting depth of "" + maxNestingDepth));
+        }
+    }
+"
+tcpser4j,https://github.com/go4retro/tcpser4j/blob/7a3dbd8d719c0b256bb49da85227b73d580c6c82/gensrc/org/jbrain/tcpser4j/binding/Line.java#L82,7a3dbd8d719c0b256bb49da85227b73d580c6c82,"DocumentHelper.createElement, Branch.addElement
+","@Test(expectedExceptions = IllegalArgumentException.class)
+    public void createElementGT() {
+        DocumentHelper.createElement(""element>name"");
+    }"
+test,https://github.com/luc-neulens/test/blob/6995a96704911fa77db2cc450c62866131b71bc0/spring-rest-full/src/test/java/org/baeldung/test/XStreamMarshaller.java#L35,6995a96704911fa77db2cc450c62866131b71bc0,XStream.fromXML,"public void testDeniedInstanceOfVoid() {
+        try {
+            xstream.fromXML(""<void/>"");
+            fail(""Thrown "" + ForbiddenClassException.class.getName() + "" expected"");
+        } catch (final ForbiddenClassException e) {
+            // OK
+        }
+    }"
+tiny,https://github.com/TinyGroup/tiny/blob/e9180d10b9a45f18f0f8feca4f45497dffc937b9/framework/org.tinygroup.xstream/src/test/java/test/Test1.java,e9180d10b9a45f18f0f8feca4f45497dffc937b9,XStream.fromXML,"public void testDeniedInstanceOfVoid() {
+        try {
+            xstream.fromXML(""<void/>"");
+            fail(""Thrown "" + ForbiddenClassException.class.getName() + "" expected"");
+        } catch (final ForbiddenClassException e) {
+            // OK
+        }
+    }"
+tycho,https://github.com/GEBIT/tycho/blob/a7cdf96ce0500e714ab11560532321a2166e36bc/tycho-core/src/main/java/org/eclipse/tycho/osgi/runtime/TychoOsgiRuntimeLocator.java#L183,a7cdf96ce0500e714ab11560532321a2166e36bc,"UnArchiver.extract,ZipUnArchiver.extract,TarGZipUnArchiver.extract"," private ZipUnArchiver getZipUnArchiver( File testJar ) throws Exception
+    {
+        ZipUnArchiver zu = (ZipUnArchiver) lookup( UnArchiver.ROLE, ""zip"" );
+        zu.setSourceFile( testJar );
+        return zu;
+    }
+
+public void testExtractingZipWithEntryOutsideDestDirThrowsException()
+            throws Exception
+    {
+        Exception ex = null;
+        String s = ""target/zip-unarchiver-slip-tests"";
+        File testZip = new File( getBasedir(), ""src/test/zips/zip-slip.zip"" );
+        File outputDirectory = new File( getBasedir(), s );
+
+        FileUtils.deleteDirectory( outputDirectory );
+
+        try
+        {
+            ZipUnArchiver zu = getZipUnArchiver( testZip );
+            zu.extract( """", outputDirectory );
+        }
+        catch ( Exception e )
+        {
+            ex = e;
+        }
+
+        assertNotNull( ex );
+        assertTrue( ex.getMessage().startsWith( ""Entry is outside of the target directory"" ) );
+    }"
+wxzm,https://github.com/superzhangxiaobai/wxzm/blob/d4aeba9636d34c8253db090cbf92c94896ca46aa/src/main/java/com/wf/ew/common/utils/JSONUtil.java#L38,d4aeba9636d34c8253db090cbf92c94896ca46aa,JSON.parseObject,"public void test_exception() throws Exception {
+                RuntimeException ex = new RuntimeException(""e1"");
+                String text = JSON.toJSONString(ex);
+                System.out.println(text);
+
+
+                Object obj = JSON.parse(text);
+                assertTrue(obj instanceof Map);
+
+                RuntimeException ex2 = (RuntimeException) JSON.parseObject(text, Throwable.class);
+        }"

@@ -1,0 +1,109 @@
+
+    You are an expert in Java vulnerability analysis. Your task is to determine if a project is affected by a vulnerability. 
+    Given a project, vulnerable API, library POV, and the related code snippets, you will determine if the related code snipeets as a whole are affected by the vulnerability.
+    The related code snippets should be considered as a whole, not individually.  
+    Your response will start with the final conclusion either yes or no, then the detailed analysis of the code snippets.
+    The response format should be in json format and defined as follows:
+    {
+        "conclusion": your conclusion either yes or no,
+        "detailed_analysis": The code snippet is affected by the vulnerability because it uses the vulnerable API in the library POV.
+    }
+    =====================
+    Vulnerable API: BCryptPasswordEncoder.encode
+    Library POV:
+    @Test(expected = IllegalArgumentException.class)
+        public void encodeNullRawPassword() {
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                encoder.encode(null);
+        }
+
+    Related code snippet:
+    ---------------------
+    file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 240, Line to: 245
+Code: private String pwdEncode(String pwd) {
+        if (bcryptPattern.matcher(pwd).matches())
+            return pwd;
+
+        return pwdEncoder.encode(pwd);
+    }
+
+---------------------
+file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 128, Line to: 133
+Code: @PostConstruct
+    public void init() throws IOException {
+        passwordPattern = Pattern.compile("^(?=.*\\d)(?=.*[a-zA-Z])(?=.*[~!@#$%^&*(){}|:\"<>?\\[\\];',./`]).{8,}$");
+        bcryptPattern = Pattern.compile("\\A\\$2a?\\$\\d\\d\\$[./0-9A-Za-z]{53}");
+        pwdEncoder = new BCryptPasswordEncoder();
+    }
+
+---------------------
+file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 252, Line to: 260
+Code: private void checkNewPwdRule(String newPwd) {
+        if (!checkPasswordLength(newPwd)) {
+            throw new BadRequestException("password length need more then 8 chars");
+        }
+
+        if (!checkPasswordCharacter(newPwd)) {
+            throw new BadRequestException("pwd update error");
+        }
+    }
+
+
+---------------------
+file_path: UserController.java, Line from: 262, Line to: 264
+Code: private boolean checkPasswordLength(String password) {
+        return !(password == null || password.length() < 8);
+    }
+
+---------------------
+file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 201, Line to: 238
+Code: @RequestMapping(value = "/password", method = { RequestMethod.PUT }, produces = { "application/json" })
+    @ResponseBody
+    //change passwd
+    public EnvelopeResponse save(@RequestBody PasswdChangeRequest user) {
+
+        checkProfileEditAllowed();
+
+        if (!this.isAdmin() && !StringUtils.equals(getPrincipal(), user.getUsername())) {
+            throw new ForbiddenException("Permission Denied");
+        }
+        ManagedUser existing = get(user.getUsername());
+        checkUserName(user.getUsername());
+        checkNewPwdRule(user.getNewPassword());
+
+        if (existing != null) {
+            if (!this.isAdmin() && !pwdEncoder.matches(user.getPassword(), existing.getPassword())) {
+                throw new BadRequestException("pwd update error");
+            }
+
+            existing = userService.copyForWrite(existing);
+            existing.setPassword(pwdEncode(user.getNewPassword()));
+            existing.setDefaultPassword(false);
+            logger.info("update password for user {}", user);
+
+            completeAuthorities(existing);
+            userService.updateUser(existing);
+
+            // update authentication
+            if (StringUtils.equals(getPrincipal(), user.getUsername())) {
+                UsernamePasswordAuthenticationToken token = new UsernamePasswordAuthenticationToken(existing,
+                        user.getNewPassword(), existing.getAuthorities());
+                token.setDetails(SecurityContextHolder.getContext().getAuthentication().getDetails());
+                SecurityContextHolder.getContext().setAuthentication(token);
+            }
+        }
+
+        return new EnvelopeResponse(ResponseCode.CODE_SUCCESS, get(user.getUsername()), "");
+    }
+
+---------------------
+file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 56, Line to: 56
+Code: import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+---------------------
+file_path: kylin/server-base/src/main/java/org/apache/kylin/rest/controller/UserController.java, Line from: 99, Line to: 99
+Code: private BCryptPasswordEncoder pwdEncoder;
+
+---------------------
+
+    

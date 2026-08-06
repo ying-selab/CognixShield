@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Runtime output
+output/
+qdrant_storage/
+
+# Secrets
+.env
+
+# Tai-e — heavy; downloaded by setup_taie.sh on first run
+Tai-e/tai-e-all.jar
+Tai-e/java-benchmarks
+
+# Build artifacts of the bundled test project
+test_data/commerce/target/

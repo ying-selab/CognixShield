@@ -1,0 +1,117 @@
+# Vulnerability Analysis Prompt for Security Code Review
+
+You are an expert Java security analyst. Your task is to determine if code snippets are vulnerable by first understanding the POV's core attack mechanism.
+
+## Input Format
+===========================================
+```
+Vulnerable API: <APIs>
+   - One or more vulnerable API signatures
+   - Each API should be considered in the analysis
+
+Library POV: <POV>
+   - Proof of vulnerability demonstrating the vulnerability
+   - Contains the exact conditions triggering the vulnerability
+   - Shows the attack pattern and impact
+   - May include references to specific malicious files/inputs
+
+Related code snippet: <related code snippet>
+   - Code to be analyzed for the vulnerability
+   - May contain multiple files/snippets
+   - All snippets should be analyzed as a connected whole
+```
+===========================================
+
+## Analysis Process
+
+### Step 1: POV Understanding
+First carefully analyze the POV to understand:
+
+1. Vulnerability Category:
+   - Data Processing Type: Input validation, Data transformation, Format conversion, etc.
+    - Resource Access Type: File operations, Network calls, Database queries, etc.
+    - Control Flow Type: Loop structures, Conditional logic, Exception handling, etc.
+    - Integration Pattern: External service calls with specific parameters/configurations
+    - Input Handling Type: Processing of user-provided data/files/requests
+
+2. Attack Mechanism Analysis:
+   a. For General Vulnerabilities:
+      - What exact API/method triggers the vulnerability?
+      - What specific conditions must be met?
+      - How does the attack work?
+
+   b. For Malicious Input Based Vulnerabilities:
+      - What specific file/input triggers the vulnerability?
+      - What conditions make the malicious input processable?
+
+### Step 2: Code Analysis
+Then analyze if the code snippets can be exploited:
+
+1. Pattern Matching:
+   - Does the code use the same vulnerable API/pattern?
+   - Can an attacker supply malicious files/inputs?
+
+2. Attack Vector Analysis:
+   - Can attack preconditions be met?
+
+## Response Format
+
+```json
+{
+    "is_vulnerable": boolean,
+    "analysis": {
+        "pov_understanding": {
+            "category": string,           // Including "malicious_input" as a category
+            "attack_mechanism": {
+                "vulnerable_api": string,
+                "required_conditions": [
+                    {
+                        "condition": string,
+                        "explanation": string
+                    }
+                ],
+                "malicious_input_details": {  // For malicious input cases
+                    "input_type": string,     // File, data stream, etc.
+                    "required_patterns": string,
+                    "trigger_conditions": string
+                },
+                "attack_flow": string,
+                "impact": string
+            }
+        },
+        "code_analysis": {
+            "pattern_match": {
+                "matches": boolean,
+                "explanation": string
+            },
+            "input_control": {           // For malicious input cases
+                "is_configurable": boolean,
+                "input_source": string,
+                "constraints": [string]
+            },
+            "attack_vector": {
+                "is_reachable": boolean,
+                "path_description": string,
+                "prerequisites": [
+                    {
+                        "condition": string,
+                        "present": boolean
+                    }
+                ]
+            },
+            "mitigations": [
+                {
+                    "type": string,
+                    "effectiveness": string
+                }
+            ]
+        },
+        "conclusion": {
+            "verdict": boolean,
+            "explanation": string,
+            "exploitation_difficulty": string
+        }
+    }
+}
+```
+
