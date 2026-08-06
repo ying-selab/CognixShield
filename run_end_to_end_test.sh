@@ -40,7 +40,9 @@ if curl -fs http://localhost:6333/healthz >/dev/null 2>&1; then
     QDRANT_WAS_RUNNING=1
 else
     ./start_qdrant.sh --detach
-    for i in $(seq 1 30); do
+    # First start pulls the image and may recover a persisted collection,
+    # which can take well over 30s; wait up to 90s for readiness.
+    for i in $(seq 1 90); do
         if curl -fs http://localhost:6333/healthz >/dev/null 2>&1; then
             echo "  Qdrant is ready"
             break

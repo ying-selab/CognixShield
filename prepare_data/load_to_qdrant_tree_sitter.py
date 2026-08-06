@@ -17,7 +17,7 @@ from prepare_data.embedder import Embedder
 
 QDRANT_URL = "http://localhost:6333"  # http://localhost:6333 for local instance
 QDRANT_API_KEY = "None"  # None for local instance
-client = QdrantClient(QDRANT_URL, api_key=QDRANT_API_KEY)
+client = QdrantClient(QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
 
 def create_qdrant_client(project_name, size):
     # if not client.collection_exists(project_name):
@@ -25,7 +25,11 @@ def create_qdrant_client(project_name, size):
     # assert type of project_name is str
     assert isinstance(project_name, str), f"project_name must be a string, got {type(project_name)}"
     assert isinstance(size, int), f"size must be an integer, got {type(size)}"
-    client.recreate_collection(
+    # Create fresh; drop any existing collection first. Only reached when a
+    # rebuild is actually wanted -- save_to_qdrant skips populated collections.
+    if client.collection_exists(project_name):
+        client.delete_collection(project_name)
+    client.create_collection(
         project_name,
         vectors_config={
             "code": models.VectorParams(
@@ -39,8 +43,20 @@ def create_qdrant_client(project_name, size):
 
 def save_to_qdrant(json_file_path, project_name, batch_size, embed):
     project_name = project_name + f"_{embed.model_name}_tree_sitter"
+    # Reuse an already-embedded collection instead of re-embedding (which costs
+    # API calls). Set FORCE_REEMBED=1 to rebuild from scratch.
+    force = os.getenv("FORCE_REEMBED", "").lower() in ("1", "true", "yes")
+    if not force and client.collection_exists(project_name):
+        try:
+            existing = client.count(project_name).count
+        except Exception:
+            existing = 0
+        if existing > 0:
+            print(f"Collection {project_name} already has {existing} points; "
+                  f"skipping embedding (set FORCE_REEMBED=1 to rebuild).")
+            return
     try:
-        client = create_qdrant_client(project_name, embed.dim)
+        create_qdrant_client(project_name, embed.dim)
         print(f"Creating collection {project_name}")
     except Exception as e:
         print(f"Error creating collection {project_name}: {e}")
