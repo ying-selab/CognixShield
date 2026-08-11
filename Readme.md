@@ -1,5 +1,7 @@
 # CognixShield: LLM-Powered Context-aware Vulnerable API Usage Detection in Large Codebases 
 The International Symposium on Empirical Software Engineering and Measurement (ESEM)
+Author: Quanzhi Fu*, Lingxiang Wang*, Wenjia Song, Gelei Deng, Yi Liu, Dan Williams and Ying Zhang
+* (make equal contribution)
 
 CognixShield determines whether a Java project is actually exposed to a
 specific library-level vulnerability by combining (1) **Tai-e**
